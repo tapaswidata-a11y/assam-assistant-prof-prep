@@ -1,0 +1,26 @@
+.DS_Store
+*.tmp
+*.log
+
+# Ignore the 6.5 GB raw SPM archive except the specific History PDFs linked in the PDF Reader
+SPM/*
+!SPM/Assam/
+SPM/Assam/*
+!SPM/Assam/Foundation_APSC_March26_Working_Professionals_Batch/
+SPM/Assam/Foundation_APSC_March26_Working_Professionals_Batch/*
+!SPM/Assam/Foundation_APSC_March26_Working_Professionals_Batch/Vod_Course_1/
+SPM/Assam/Foundation_APSC_March26_Working_Professionals_Batch/Vod_Course_1/*
+!SPM/Assam/Foundation_APSC_March26_Working_Professionals_Batch/Vod_Course_1/ASSAM_PART/
+SPM/Assam/Foundation_APSC_March26_Working_Professionals_Batch/Vod_Course_1/ASSAM_PART/*
+!SPM/Assam/Foundation_APSC_March26_Working_Professionals_Batch/Vod_Course_1/ASSAM_PART/PDF_Notes/
+SPM/Assam/Foundation_APSC_March26_Working_Professionals_Batch/Vod_Course_1/ASSAM_PART/PDF_Notes/*
+!SPM/Assam/Foundation_APSC_March26_Working_Professionals_Batch/Vod_Course_1/ASSAM_PART/PDF_Notes/MAINS_ASSAM_2026_-_Assam_History.pdf
+
+!SPM/Assam/Foundation_APSC_March26_Working_Professionals_Batch/Vod_Course_2/
+SPM/Assam/Foundation_APSC_March26_Working_Professionals_Batch/Vod_Course_2/*
+!SPM/Assam/Foundation_APSC_March26_Working_Professionals_Batch/Vod_Course_2/Assam_Topics_Crash_course/
+SPM/Assam/Foundation_APSC_March26_Working_Professionals_Batch/Vod_Course_2/Assam_Topics_Crash_course/*
+!SPM/Assam/Foundation_APSC_March26_Working_Professionals_Batch/Vod_Course_2/Assam_Topics_Crash_course/PDF_Notes/
+SPM/Assam/Foundation_APSC_March26_Working_Professionals_Batch/Vod_Course_2/Assam_Topics_Crash_course/PDF_Notes/*
+!SPM/Assam/Foundation_APSC_March26_Working_Professionals_Batch/Vod_Course_2/Assam_Topics_Crash_course/PDF_Notes/New_Assam_History_Foundation_P-*.pdf
+!SPM/Assam/Foundation_APSC_March26_Working_Professionals_Batch/Vod_Course_2/Assam_Topics_Crash_course/PDF_Notes/CCE_2025_-_ONE_LINERS_ASSAM_HISTORY.pdf

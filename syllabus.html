@@ -1,0 +1,2084 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Assistant Professor — Detailed Syllabus</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --accent: #1d4ed8;
+      --accent-soft: #dbeafe;
+      --accent-text: #1e40af;
+      --part1: #0f766e;
+      --part1-soft: #ccfbf1;
+      --part2: #b45309;
+      --part2-soft: #fef3c7;
+      --part3: #6d28d9;
+      --part3-soft: #ede9fe;
+      --radius: 10px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header */
+    .topbar {
+      flex-shrink: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.85rem 1.5rem;
+    }
+
+    .topbar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand h1 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .brand p {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .search-input {
+      padding: 0.48rem 0.8rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.9rem;
+      min-width: 230px;
+      background: var(--surface);
+      color: var(--text);
+    }
+
+    .search-input:focus {
+      outline: 2px solid var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    .btn {
+      padding: 0.46rem 0.8rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.84rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .btn:hover {
+      background: var(--surface-alt);
+      border-color: #cbd5e1;
+    }
+
+    /* Layout */
+    .layout {
+      flex: 1;
+      min-height: 0;
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 1.5rem 1.5rem 0;
+      display: grid;
+      grid-template-columns: 270px 1fr;
+      grid-template-rows: minmax(0, 1fr);
+      gap: 1.75rem;
+      align-items: stretch;
+      overflow: hidden;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem;
+      box-shadow: var(--shadow);
+      min-height: 0;
+      height: calc(100% - 1.5rem);
+      overflow-y: auto;
+    }
+
+    .progress-box {
+      padding-bottom: 0.9rem;
+      margin-bottom: 0.9rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+    }
+
+    .progress-track {
+      height: 8px;
+      background: var(--surface-alt);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.2s ease;
+    }
+
+    .nav-group-title {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin: 0.85rem 0 0.35rem;
+    }
+
+    .nav-list {
+      list-style: none;
+    }
+
+    .nav-list a {
+      display: block;
+      padding: 0.32rem 0.55rem;
+      border-radius: 6px;
+      text-decoration: none;
+      font-size: 0.84rem;
+      color: var(--text);
+      transition: background 0.12s;
+    }
+
+    .nav-list a:hover,
+    .nav-list a.active {
+      background: var(--surface-alt);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Main Content */
+    .main {
+      display: block;
+      min-height: 0;
+      height: 100%;
+      overflow-y: auto;
+      padding-bottom: 3rem;
+      padding-right: 0.35rem;
+      scroll-behavior: smooth;
+    }
+
+    .main > * + * {
+      margin-top: 1.75rem;
+    }
+
+    .part-banner {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.4rem;
+      box-shadow: var(--shadow);
+      border-left: 5px solid var(--accent);
+    }
+
+    .part-banner.part-1 { border-left-color: var(--part1); }
+    .part-banner.part-2 { border-left-color: var(--part2); }
+    .part-banner.part-3 { border-left-color: var(--part3); }
+
+    .part-meta {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      margin-bottom: 0.45rem;
+    }
+
+    .part-1 .part-meta { background: var(--part1-soft); color: var(--part1); }
+    .part-2 .part-meta { background: var(--part2-soft); color: var(--part2); }
+    .part-3 .part-meta { background: var(--part3-soft); color: var(--part3); }
+
+    .part-banner h2 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+    }
+
+    .part-banner p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    /* Section Cards */
+    .section-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .section-card.hidden-by-filter {
+      display: none;
+    }
+
+    .section-header {
+      width: 100%;
+      background: var(--surface);
+      border: none;
+      padding: 1rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      cursor: pointer;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-header:hover {
+      background: #fcfdff;
+    }
+
+    .section-title-wrap h3 {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .section-title-wrap span {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .chevron {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      transition: transform 0.18s ease;
+    }
+
+    .section-card.collapsed .section-body {
+      display: none;
+    }
+
+    .section-card.collapsed .section-header {
+      border-bottom: none;
+    }
+
+    .section-card.collapsed .chevron {
+      transform: rotate(-90deg);
+    }
+
+    .section-body {
+      padding: 1.15rem 1.25rem 1.3rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+    .subsection h4 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--accent-text);
+      margin-bottom: 0.55rem;
+      padding-bottom: 0.25rem;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .topic-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 0.45rem 1rem;
+    }
+
+    .topic-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.55rem;
+      padding: 0.35rem 0.45rem;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      transition: background 0.12s;
+    }
+
+    .topic-item:hover {
+      background: var(--surface-alt);
+    }
+
+    .topic-item.hidden-by-filter {
+      display: none;
+    }
+
+    .topic-item input[type="checkbox"] {
+      margin-top: 0.26rem;
+      accent-color: var(--accent);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .topic-item label {
+      cursor: pointer;
+      flex: 1;
+    }
+
+    .topic-item input[type="checkbox"]:checked + label {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+
+    th, td {
+      padding: 0.55rem 0.75rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: var(--surface-alt);
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    @media (max-width: 900px) {
+      body {
+        height: auto;
+        overflow: visible;
+      }
+      .layout {
+        grid-template-columns: 1fr;
+        overflow: visible;
+        padding-bottom: 3rem;
+      }
+      .sidebar {
+        height: auto;
+        max-height: none;
+      }
+      .main {
+        height: auto;
+        overflow-y: visible;
+        padding-right: 0;
+      }
+    }
+
+    @media print {
+      body { height: auto; overflow: visible; }
+      .topbar, .sidebar { display: none; }
+      .layout { display: block; padding: 0; margin: 0; overflow: visible; }
+      .main { height: auto; overflow: visible; }
+      .section-card.collapsed .section-body { display: flex !important; }
+      .section-card { box-shadow: none; break-inside: avoid; margin-bottom: 1rem; }
+    }
+
+    /* Study Button & Modal */
+    .study-btn {
+      margin-left: auto;
+      flex-shrink: 0;
+      padding: 0.18rem 0.52rem;
+      font-size: 0.74rem;
+      font-weight: 600;
+      border-radius: 999px;
+      border: 1px solid var(--accent-soft);
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .study-btn:hover {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .study-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.52);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+    }
+
+    .study-modal-backdrop.open {
+      display: flex;
+    }
+
+    .study-modal {
+      background: var(--surface);
+      border-radius: 14px;
+      max-width: 860px;
+      width: 100%;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
+      overflow: hidden;
+    }
+
+    .study-modal-header {
+      padding: 1.1rem 1.4rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      background: var(--surface);
+    }
+
+    .study-modal-section {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--part1);
+      margin-bottom: 0.2rem;
+    }
+
+    .study-modal-header h2 {
+      font-size: 1.22rem;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .study-modal-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-shrink: 0;
+    }
+
+    .study-modal-body {
+      padding: 1.3rem 1.4rem 1.6rem;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .study-overview {
+      background: var(--surface-alt);
+      border-left: 4px solid var(--accent);
+      padding: 0.85rem 1rem;
+      border-radius: 6px;
+      font-size: 0.94rem;
+    }
+
+    .study-block h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--accent-text);
+      margin-bottom: 0.45rem;
+    }
+
+    .study-block ul {
+      padding-left: 1.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      font-size: 0.92rem;
+    }
+
+    .mcq-card {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.9rem 1rem;
+      background: #fcfdff;
+    }
+
+    .mcq-q {
+      font-weight: 600;
+      font-size: 0.92rem;
+      margin-bottom: 0.55rem;
+    }
+
+    .mcq-options {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .mcq-opt {
+      text-align: left;
+      padding: 0.45rem 0.7rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--surface);
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .mcq-opt:hover {
+      background: var(--surface-alt);
+    }
+
+    .mcq-opt.correct {
+      background: #dcfce7;
+      border-color: #16a34a;
+      color: #14532d;
+      font-weight: 600;
+    }
+
+    .mcq-opt.wrong {
+      background: #fee2e2;
+      border-color: #dc2626;
+      color: #7f1d1d;
+    }
+
+    .mcq-exp {
+      margin-top: 0.5rem;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      display: none;
+    }
+
+    .mcq-exp.show {
+      display: block;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-text);
+      border-color: var(--accent-text);
+    }
+
+    /* Visual Diagrams & Maps */
+    .diagram-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.9rem;
+    }
+
+    .diagram-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.85rem;
+    }
+
+    .diagram-card h4 {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 0.5rem;
+    }
+
+    .diagram-svg-wrap {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.5rem;
+      overflow-x: auto;
+    }
+
+    .diagram-svg-wrap svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .diagram-caption {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 0.4rem;
+    }
+
+    /* Source Screenshots Gallery */
+    .source-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 0.75rem;
+    }
+
+    .source-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      cursor: zoom-in;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+
+    .source-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow);
+      border-color: var(--accent);
+    }
+
+    .source-card img {
+      width: 100%;
+      height: 170px;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+      background: #ffffff;
+    }
+
+    .source-label {
+      padding: 0.45rem 0.6rem;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .img-lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(15, 23, 42, 0.88);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      padding: 1.25rem;
+      gap: 0.65rem;
+    }
+
+    .img-lightbox.open {
+      display: flex;
+    }
+
+    .img-lightbox img {
+      max-width: 94vw;
+      max-height: 84vh;
+      border-radius: 8px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      background: #ffffff;
+    }
+
+    .img-lightbox-caption {
+      color: #f8fafc;
+      font-size: 0.88rem;
+      font-weight: 500;
+      text-align: center;
+    }
+
+    /* Built-in PDF Reader Modal */
+    .pdf-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 150;
+      background: rgba(15, 23, 42, 0.62);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .pdf-modal-backdrop.open {
+      display: flex;
+    }
+
+    .pdf-modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      width: min(1100px, 96vw);
+      height: min(90vh, 880px);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.35);
+    }
+
+    .pdf-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.7rem 1rem;
+      background: var(--surface-alt);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .pdf-select {
+      flex: 1;
+      min-width: 220px;
+      padding: 0.42rem 0.6rem;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.86rem;
+    }
+
+    .pdf-page-input {
+      width: 74px;
+      padding: 0.42rem 0.5rem;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.86rem;
+    }
+
+    .pdf-frame {
+      flex: 1;
+      width: 100%;
+      border: none;
+      background: #e2e8f0;
+    }
+
+    .source-card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem;
+      padding: 0.45rem 0.6rem;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .source-card-footer .source-label {
+      padding: 0;
+      border-top: none;
+      flex: 1;
+    }
+
+    .source-pdf-btn {
+      flex-shrink: 0;
+      padding: 0.22rem 0.48rem;
+      font-size: 0.72rem;
+      font-weight: 600;
+      border-radius: 6px;
+      border: 1px solid var(--accent-soft);
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      cursor: pointer;
+    }
+
+    .source-pdf-btn:hover {
+      background: var(--accent);
+      color: #ffffff;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <h1>Assistant Professor — Detailed Syllabus</h1>
+        <p>Structured topic index for Part I (20 Marks), Part II (20 Marks), and Part III (10 Marks)</p>
+      </div>
+      <div class="controls">
+        <input id="searchInput" class="search-input" type="search" placeholder="Filter topics (e.g. Ahom, ISRO, GST)..." aria-label="Filter syllabus topics" />
+        <button id="expandAllBtn" class="btn" type="button">Expand All</button>
+        <button id="collapseAllBtn" class="btn" type="button">Collapse All</button>
+        <button id="resetProgressBtn" class="btn" type="button">Reset Progress</button>
+        <button id="openPdfBtn" class="btn" type="button">PDF Reader</button>
+        <button id="openStudyBtn" class="btn btn-primary" type="button">Study Notes</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" aria-label="Syllabus navigation">
+      <div class="progress-box">
+        <div class="progress-header">
+          <span>Study Progress</span>
+          <span id="progressText">0 / 0 (0%)</span>
+        </div>
+        <div class="progress-track">
+          <div id="progressFill" class="progress-fill"></div>
+        </div>
+      </div>
+
+      <div class="nav-group-title">Part I — General Studies (20 Marks)</div>
+      <ul class="nav-list">
+        <li><a href="#sec-ethics">1. Research Ethics &amp; Integrity</a></li>
+        <li><a href="#sec-edu-reforms">2. Education Reforms in India</a></li>
+        <li><a href="#sec-indian-history">3. Indian History</a></li>
+        <li><a href="#sec-assam-history">4. Assam History</a></li>
+        <li><a href="#sec-iks">5. Indian Knowledge System</a></li>
+        <li><a href="#sec-indian-geo">6. Indian Geography</a></li>
+        <li><a href="#sec-assam-geo">7. Assam Geography</a></li>
+        <li><a href="#sec-lit-culture">8. Literature, Culture &amp; Heritage</a></li>
+        <li><a href="#sec-economy">9. Indian Economy &amp; Finance</a></li>
+        <li><a href="#sec-scitech">10. Science &amp; Technology</a></li>
+        <li><a href="#sec-indian-polity">11. Indian Polity &amp; Constitution</a></li>
+        <li><a href="#sec-assam-polity">12. Assam Polity &amp; Administration</a></li>
+      </ul>
+
+      <div class="nav-group-title">Part II — Current Affairs (20 Marks)</div>
+      <ul class="nav-list">
+        <li><a href="#sec-current-affairs">Current Affairs Overview</a></li>
+      </ul>
+
+      <div class="nav-group-title">Part III — General Aptitude (10 Marks)</div>
+      <ul class="nav-list">
+        <li><a href="#sec-logical-reasoning">1. Logical Reasoning &amp; Analysis</a></li>
+        <li><a href="#sec-quant">2. Quantitative Aptitude</a></li>
+        <li><a href="#sec-decision">3. Decision-Making &amp; Problem-Solving</a></li>
+        <li><a href="#sec-interpersonal">4. Interpersonal &amp; Communication</a></li>
+      </ul>
+    </aside>
+
+    <main class="main">
+
+      <!-- PART I -->
+      <section class="part-banner part-1" id="part-1">
+        <span class="part-meta">Part I · 20 Marks</span>
+        <h2>General Studies</h2>
+        <p>Covers research ethics and integrity, history of education reforms in India, medieval and modern history of India and Assam, the Indian Knowledge System, geography, literature/culture/heritage, Indian economy and financial reforms, science and technology, Assam's political and administrative structure, and local ecology and environmental issues.</p>
+      </section>
+
+      <!-- 1. Ethics and Integrity in Research -->
+      <article class="section-card" id="sec-ethics">
+        <button class="section-header" type="button" aria-expanded="true">
+          <div class="section-title-wrap">
+            <h3>1. Ethics and Integrity in Research</h3>
+            <span>5 core topics</span>
+          </div>
+          <span class="chevron">▼</span>
+        </button>
+        <div class="section-body">
+          <div class="subsection">
+            <h4>Core Themes</h4>
+            <ul class="topic-list">
+              <li class="topic-item"><input type="checkbox" id="t-eth-1"><label for="t-eth-1">Core objectives and fundamental principles of research ethics</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-eth-2"><label for="t-eth-2">Ethical guidelines specifically for human research</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-eth-3"><label for="t-eth-3">Research misconduct: FFP framework (Fabrication, Falsification, Plagiarism) and types of plagiarism</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-eth-4"><label for="t-eth-4">Ethics in publishing and managing conflicts of interest</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-eth-5"><label for="t-eth-5">Key regulatory frameworks for research ethics in India</label></li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- 2. Educational Reforms in India -->
+      <article class="section-card" id="sec-edu-reforms">
+        <button class="section-header" type="button" aria-expanded="true">
+          <div class="section-title-wrap">
+            <h3>2. Educational Reforms in India (Pre &amp; Post Independence)</h3>
+            <span>Traditional systems, British-era commissions, and post-independence policies</span>
+          </div>
+          <span class="chevron">▼</span>
+        </button>
+        <div class="section-body">
+          <div class="subsection">
+            <h4>Traditional Education System in India</h4>
+            <ul class="topic-list">
+              <li class="topic-item"><input type="checkbox" id="t-edu-1"><label for="t-edu-1">Tols</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-edu-2"><label for="t-edu-2">Moktabs</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-edu-3"><label for="t-edu-3">Pathsalas</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-edu-4"><label for="t-edu-4">Madrasas</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-edu-5"><label for="t-edu-5">Buddhist Education</label></li>
+            </ul>
+          </div>
+
+          <div class="subsection">
+            <h4>Major British-Era Education Reforms (Chronological)</h4>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Year</th><th>Reform / Commission</th><th>Studied</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>1813</td><td>Charter Act</td><td><input type="checkbox" id="t-edu-b1" aria-label="1813 Charter Act"></td></tr>
+                  <tr><td>1835</td><td>Macaulay's Minute</td><td><input type="checkbox" id="t-edu-b2" aria-label="1835 Macaulay's Minute"></td></tr>
+                  <tr><td>1854</td><td>Wood's Despatch</td><td><input type="checkbox" id="t-edu-b3" aria-label="1854 Wood's Despatch"></td></tr>
+                  <tr><td>1882</td><td>Hunter Commission</td><td><input type="checkbox" id="t-edu-b4" aria-label="1882 Hunter Commission"></td></tr>
+                  <tr><td>1902</td><td>Raleigh Commission</td><td><input type="checkbox" id="t-edu-b5" aria-label="1902 Raleigh Commission"></td></tr>
+                  <tr><td>1904</td><td>Indian Universities Act</td><td><input type="checkbox" id="t-edu-b6" aria-label="1904 Indian Universities Act"></td></tr>
+                  <tr><td>1917–19</td><td>Sadler Commission</td><td><input type="checkbox" id="t-edu-b7" aria-label="1917-19 Sadler Commission"></td></tr>
+                  <tr><td>1929</td><td>Hartog Committee</td><td><input type="checkbox" id="t-edu-b8" aria-label="1929 Hartog Committee"></td></tr>
+                  <tr><td>1937</td><td>Wardha Scheme</td><td><input type="checkbox" id="t-edu-b9" aria-label="1937 Wardha Scheme"></td></tr>
+                  <tr><td>1944</td><td>Sargent Plan</td><td><input type="checkbox" id="t-edu-b10" aria-label="1944 Sargent Plan"></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="subsection">
+            <h4>Education Reforms in Post-Independent India</h4>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Year</th><th>Commission / Policy</th><th>Major Focus</th><th>Studied</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>1948–49</td><td>Radhakrishnan Commission</td><td>University education</td><td><input type="checkbox" id="t-edu-p1" aria-label="1948-49 Radhakrishnan Commission"></td></tr>
+                  <tr><td>1952–53</td><td>Mudaliar Commission</td><td>Secondary education</td><td><input type="checkbox" id="t-edu-p2" aria-label="1952-53 Mudaliar Commission"></td></tr>
+                  <tr><td>1964–66</td><td>Kothari Commission</td><td>Entire education system</td><td><input type="checkbox" id="t-edu-p3" aria-label="1964-66 Kothari Commission"></td></tr>
+                  <tr><td>1968</td><td>First National Policy on Education</td><td>National education framework</td><td><input type="checkbox" id="t-edu-p4" aria-label="1968 First National Policy on Education"></td></tr>
+                  <tr><td>1986</td><td>National Policy on Education</td><td>Universalization and modernization</td><td><input type="checkbox" id="t-edu-p5" aria-label="1986 National Policy on Education"></td></tr>
+                  <tr><td>1992</td><td>Revised NPE and Programme of Action</td><td>Implementation of 1986 policy</td><td><input type="checkbox" id="t-edu-p6" aria-label="1992 Revised NPE"></td></tr>
+                  <tr><td>2009</td><td>Right to Education Act</td><td>Free and compulsory elementary education</td><td><input type="checkbox" id="t-edu-p7" aria-label="2009 Right to Education Act"></td></tr>
+                  <tr><td>2020</td><td>National Education Policy</td><td>Transformational reform of education</td><td><input type="checkbox" id="t-edu-p8" aria-label="2020 National Education Policy"></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 3. Indian History -->
+      <article class="section-card" id="sec-indian-history">
+        <button class="section-header" type="button" aria-expanded="true">
+          <div class="section-title-wrap">
+            <h3>3. Indian History</h3>
+            <span>Medieval &amp; Modern Indian History</span>
+          </div>
+          <span class="chevron">▼</span>
+        </button>
+        <div class="section-body">
+          <div class="subsection">
+            <h4>Medieval Indian History</h4>
+            <ul class="topic-list">
+              <li class="topic-item"><input type="checkbox" id="t-ih-m1"><label for="t-ih-m1">Delhi Sultanate: Slave, Khalji, Tughlaq, Sayyid and Lodi dynasties</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-ih-m2"><label for="t-ih-m2">Mughal Empire: Babur, Humayun, Akbar, Jahangir, Shah Jahan and Aurangzeb</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-ih-m3"><label for="t-ih-m3">Mughal administration, Mansabdari and land revenue system</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-ih-m4"><label for="t-ih-m4">Bhakti and Sufi movements</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-ih-m5"><label for="t-ih-m5">Vijayanagara Empire and Bahmani Kingdom</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-ih-m6"><label for="t-ih-m6">Medieval art, architecture, literature and cultural developments</label></li>
+            </ul>
+          </div>
+          <div class="subsection">
+            <h4>Modern Indian History</h4>
+            <ul class="topic-list">
+              <li class="topic-item"><input type="checkbox" id="t-ih-mod1"><label for="t-ih-mod1">Advent of Europeans: Portuguese, Dutch, French and British</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-ih-mod2"><label for="t-ih-mod2">Establishment and expansion of British rule</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-ih-mod3"><label for="t-ih-mod3">Battle of Plassey (1757) and Battle of Buxar (1764)</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-ih-mod4"><label for="t-ih-mod4">British administrative and economic policies</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-ih-mod5"><label for="t-ih-mod5">Revolt of 1857: causes, leaders and consequences</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-ih-mod6"><label for="t-ih-mod6">Socio-religious reform movements: Brahmo Samaj, Arya Samaj, Ramakrishna Mission and Aligarh Movement</label></li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- 4. Assam History -->
+      <article class="section-card" id="sec-assam-history">
+        <button class="section-header" type="button" aria-expanded="true">
+          <div class="section-title-wrap">
+            <h3>4. Assam History</h3>
+            <span>Ancient, Medieval &amp; Modern Assam History</span>
+          </div>
+          <span class="chevron">▼</span>
+        </button>
+        <div class="section-body">
+          <div class="subsection">
+            <h4>Ancient Assam History</h4>
+            <ul class="topic-list">
+              <li class="topic-item"><input type="checkbox" id="t-ah-a1"><label for="t-ah-a1">Sources, Etymology &amp; Mythological Pragjyotisha-Kamarupa (Danava, Bhauma, Narakasura, Bhagadatta)</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-ah-m1"><label for="t-ah-m1">Ancient Kamarupa: Varman, Mlechchha and Pala dynasties</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-ah-a2"><label for="t-ah-a2">Ancient Kamarupa: Administration, Society, Economy, Culture &amp; Architecture</label></li>
+            </ul>
+          </div>
+          <div class="subsection">
+            <h4>Medieval Assam History</h4>
+            <ul class="topic-list">
+              <li class="topic-item"><input type="checkbox" id="t-ah-m2"><label for="t-ah-m2">Medieval Assam and emergence of regional kingdoms</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-ah-m3"><label for="t-ah-m3">Chutia, Kachari, Koch and Ahom kingdoms</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-ah-m4"><label for="t-ah-m4">Foundation of the Ahom Kingdom by Sukapha (1228)</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-ah-m5"><label for="t-ah-m5">Ahom administration: Paik system and Borphukan/Borbarua institutions</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-ah-m6"><label for="t-ah-m6">Expansion under Suhungmung and other Ahom rulers</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-ah-m7"><label for="t-ah-m7">Lachit Borphukan and Battle of Saraighat (1671)</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-ah-m8"><label for="t-ah-m8">Treaty of Ghilajharighat (1681)</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-ah-m9"><label for="t-ah-m9">Ahom-Mughal conflicts</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-ah-m10"><label for="t-ah-m10">Moamoria Rebellion and decline of the Ahom Kingdom</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-ah-m11"><label for="t-ah-m11">Burmese invasions and Treaty of Yandabo (1826)</label></li>
+            </ul>
+          </div>
+          <div class="subsection">
+            <h4>Modern Assam History</h4>
+            <ul class="topic-list">
+              <li class="topic-item"><input type="checkbox" id="t-ah-mod1"><label for="t-ah-mod1">British annexation and colonial administration</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-ah-mod2"><label for="t-ah-mod2">Tea industry, plantations and migration</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-ah-mod3"><label for="t-ah-mod3">Peasant uprisings and resistance movements</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-ah-mod4"><label for="t-ah-mod4">Assam Association and political awakening</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-ah-mod5"><label for="t-ah-mod5">Non-Cooperation Movement in Assam</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-ah-mod6"><label for="t-ah-mod6">Freedom fighters: Kanaklata Barua, Kushal Konwar, Maniram Dewan, Piyoli Phukan and others</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-ah-mod7"><label for="t-ah-mod7">Quit India Movement in Assam</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-ah-mod8"><label for="t-ah-mod8">Assam's role in Indian independence</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-ah-mod9"><label for="t-ah-mod9">Post-independence Assam: state reorganization, language movement, political developments and major regional movements</label></li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- 5. Indian Knowledge System -->
+      <article class="section-card" id="sec-iks">
+        <button class="section-header" type="button" aria-expanded="true">
+          <div class="section-title-wrap">
+            <h3>5. Indian Knowledge System (IKS)</h3>
+            <span>Disciplines &amp; Classical Sources</span>
+          </div>
+          <span class="chevron">▼</span>
+        </button>
+        <div class="section-body">
+          <div class="subsection">
+            <h4>Core Domains</h4>
+            <ul class="topic-list">
+              <li class="topic-item"><input type="checkbox" id="t-iks-1"><label for="t-iks-1">Mathematics and Astronomy</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-iks-2"><label for="t-iks-2">Ayurveda and Medical Science</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-iks-3"><label for="t-iks-3">Yoga and Philosophy</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-iks-4"><label for="t-iks-4">Architecture and Engineering</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-iks-5"><label for="t-iks-5">Governance, Economics and Political Science</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-iks-6"><label for="t-iks-6">Ancient Indian Educational Institutions</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-iks-7"><label for="t-iks-7">NEP 2020 (IKS integration)</label></li>
+            </ul>
+          </div>
+          <div class="subsection">
+            <h4>Sources of Indian Knowledge System</h4>
+            <ul class="topic-list">
+              <li class="topic-item"><input type="checkbox" id="t-iks-s1"><label for="t-iks-s1">Vedas</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-iks-s2"><label for="t-iks-s2">Upanishads</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-iks-s3"><label for="t-iks-s3">Vedangas</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-iks-s4"><label for="t-iks-s4">Puranas</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-iks-s5"><label for="t-iks-s5">Itihasas</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-iks-s6"><label for="t-iks-s6">Buddhist literature</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-iks-s7"><label for="t-iks-s7">Jain literature</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-iks-s8"><label for="t-iks-s8">Sangam literature</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-iks-s9"><label for="t-iks-s9">Arthashastra</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-iks-s10"><label for="t-iks-s10">Manuscripts and inscriptions</label></li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- 6. Indian Geography -->
+      <article class="section-card" id="sec-indian-geo">
+        <button class="section-header" type="button" aria-expanded="true">
+          <div class="section-title-wrap">
+            <h3>6. Indian Geography</h3>
+            <span>Physical Geography, Climate &amp; Natural Resources</span>
+          </div>
+          <span class="chevron">▼</span>
+        </button>
+        <div class="section-body">
+          <div class="subsection">
+            <h4>Physical Geography of India</h4>
+            <ul class="topic-list">
+              <li class="topic-item"><input type="checkbox" id="t-ig-p1"><label for="t-ig-p1">Location, extent, boundaries and neighbouring countries</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-ig-p2"><label for="t-ig-p2">Physiographic divisions: Himalayas, Northern Plains, Peninsular Plateau, Indian Desert, Coastal Plains and Islands</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-ig-p3"><label for="t-ig-p3">Major mountain ranges, peaks, passes and plateaus</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-ig-p4"><label for="t-ig-p4">River systems: Himalayan and Peninsular rivers</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-ig-p5"><label for="t-ig-p5">Lakes, glaciers, waterfalls and drainage patterns</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-ig-p6"><label for="t-ig-p6">Soil types, distribution and characteristics</label></li>
+            </ul>
+          </div>
+          <div class="subsection">
+            <h4>Indian Climate and Natural Resources</h4>
+            <ul class="topic-list">
+              <li class="topic-item"><input type="checkbox" id="t-ig-c1"><label for="t-ig-c1">Indian monsoon: mechanism, types and distribution</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-ig-c2"><label for="t-ig-c2">Seasons and climatic regions</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-ig-c3"><label for="t-ig-c3">Rainfall patterns and drought-prone areas</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-ig-c4"><label for="t-ig-c4">Natural vegetation and forest types</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-ig-c5"><label for="t-ig-c5">Wildlife, biodiversity and protected areas</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-ig-c6"><label for="t-ig-c6">Mineral resources, energy resources and industries</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-ig-c7"><label for="t-ig-c7">Agriculture: major crops, cropping patterns and irrigation</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-ig-c8"><label for="t-ig-c8">Population, migration, urbanization and settlements</label></li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- 7. Assam Geography -->
+      <article class="section-card" id="sec-assam-geo">
+        <button class="section-header" type="button" aria-expanded="true">
+          <div class="section-title-wrap">
+            <h3>7. Assam Geography &amp; Local Ecology</h3>
+            <span>Physical, Economic, Human, Environment &amp; Disaster Geography</span>
+          </div>
+          <span class="chevron">▼</span>
+        </button>
+        <div class="section-body">
+          <div class="subsection">
+            <h4>Assam Physical Geography</h4>
+            <ul class="topic-list">
+              <li class="topic-item"><input type="checkbox" id="t-ag-p1"><label for="t-ag-p1">Geographical location, extent, boundaries and neighbouring states/countries</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-ag-p2"><label for="t-ag-p2">Physiographic divisions: Brahmaputra Valley, Barak Valley and hill regions</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-ag-p3"><label for="t-ag-p3">Major hills and ranges</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-ag-p4"><label for="t-ag-p4">Brahmaputra and Barak river systems</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-ag-p5"><label for="t-ag-p5">Important tributaries, wetlands, beels and floodplains</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-ag-p6"><label for="t-ag-p6">Climate, rainfall, floods and erosion</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-ag-p7"><label for="t-ag-p7">Soil types and agricultural regions</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-ag-p8"><label for="t-ag-p8">Forests, biodiversity and natural resources</label></li>
+            </ul>
+          </div>
+          <div class="subsection">
+            <h4>Assam Economic and Human Geography</h4>
+            <ul class="topic-list">
+              <li class="topic-item"><input type="checkbox" id="t-ag-e1"><label for="t-ag-e1">Agriculture: rice, tea, jute, mustard and horticulture</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-ag-e2"><label for="t-ag-e2">Tea industry and tea-growing regions</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-ag-e3"><label for="t-ag-e3">Petroleum, natural gas, coal and limestone</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-ag-e4"><label for="t-ag-e4">Population distribution, density and urban centres</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-ag-e5"><label for="t-ag-e5">Transport: roads, railways, waterways and aviation</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-ag-e6"><label for="t-ag-e6">Industrial development and economic corridors</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-ag-e7"><label for="t-ag-e7">Tourism and geographical significance</label></li>
+            </ul>
+          </div>
+          <div class="subsection">
+            <h4>Assam Environment and Disaster Geography</h4>
+            <ul class="topic-list">
+              <li class="topic-item"><input type="checkbox" id="t-ag-d1"><label for="t-ag-d1">Floods and riverbank erosion</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-ag-d2"><label for="t-ag-d2">Landslides and earthquake vulnerability</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-ag-d3"><label for="t-ag-d3">Wetlands and Ramsar sites</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-ag-d4"><label for="t-ag-d4">National parks, wildlife sanctuaries and biosphere reserves</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-ag-d5"><label for="t-ag-d5">Human-wildlife conflict</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-ag-d6"><label for="t-ag-d6">Climate change and environmental degradation</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-ag-d7"><label for="t-ag-d7">Disaster management and sustainable development</label></li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- 8. Literature, Culture and Heritage -->
+      <article class="section-card" id="sec-lit-culture">
+        <button class="section-header" type="button" aria-expanded="true">
+          <div class="section-title-wrap">
+            <h3>8. Literature, Culture and Heritage of India and Assam</h3>
+            <span>Indian Literature, Indian Culture, Assam Literature, Assam Culture &amp; Historical Heritage</span>
+          </div>
+          <span class="chevron">▼</span>
+        </button>
+        <div class="section-body">
+          <div class="subsection">
+            <h4>Indian Literature</h4>
+            <ul class="topic-list">
+              <li class="topic-item"><input type="checkbox" id="t-lc-il1"><label for="t-lc-il1">Vedic literature and Sanskrit literary traditions</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-lc-il2"><label for="t-lc-il2">Ramayana, Mahabharata and Puranas</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-lc-il3"><label for="t-lc-il3">Classical Sanskrit literature: Kalidasa, Banabhatta and other writers</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-lc-il4"><label for="t-lc-il4">Buddhist and Jain literature</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-lc-il5"><label for="t-lc-il5">Sangam literature and classical Tamil works</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-lc-il6"><label for="t-lc-il6">Medieval Bhakti and Sufi literature</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-lc-il7"><label for="t-lc-il7">Modern Indian literature and literary movements</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-lc-il8"><label for="t-lc-il8">Major literary awards: Jnanpith Award, Sahitya Akademi Award and others</label></li>
+            </ul>
+          </div>
+          <div class="subsection">
+            <h4>Indian Culture and Heritage</h4>
+            <ul class="topic-list">
+              <li class="topic-item"><input type="checkbox" id="t-lc-ic1"><label for="t-lc-ic1">Tangible and intangible cultural heritage</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-lc-ic2"><label for="t-lc-ic2">Classical dances: Bharatanatyam, Kathak, Kathakali, Kuchipudi, Odissi, Manipuri, Mohiniyattam and Sattriya</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-lc-ic3"><label for="t-lc-ic3">Classical music traditions: Hindustani and Carnatic</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-lc-ic4"><label for="t-lc-ic4">Folk music, folk dances and traditional festivals</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-lc-ic5"><label for="t-lc-ic5">Indian painting, sculpture and handicrafts</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-lc-ic6"><label for="t-lc-ic6">Temple architecture and major heritage monuments</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-lc-ic7"><label for="t-lc-ic7">UNESCO World Heritage Sites in India</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-lc-ic8"><label for="t-lc-ic8">Cultural diversity, traditions and national integration</label></li>
+            </ul>
+          </div>
+          <div class="subsection">
+            <h4>Assam Literature</h4>
+            <ul class="topic-list">
+              <li class="topic-item"><input type="checkbox" id="t-lc-al1"><label for="t-lc-al1">Assamese literary history and development</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-lc-al2"><label for="t-lc-al2">Early Assamese literature: Charyapada and medieval traditions</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-lc-al3"><label for="t-lc-al3">Sankardev and Madhavdev: Borgeet, Ankiya Naat and devotional literature</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-lc-al4"><label for="t-lc-al4">Assamese Vaishnavite literature</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-lc-al5"><label for="t-lc-al5">Jonaki Era and modern Assamese literature</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-lc-al6"><label for="t-lc-al6">Major Assamese writers, poets and literary works</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-lc-al7"><label for="t-lc-al7">Assamese language, script and linguistic development</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-lc-al8"><label for="t-lc-al8">Bodo, Karbi, Mising and other regional literary traditions</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-lc-al9"><label for="t-lc-al9">Sahitya Akademi and Jnanpith awardees from Assam</label></li>
+            </ul>
+          </div>
+          <div class="subsection">
+            <h4>Assam Culture and Heritage</h4>
+            <ul class="topic-list">
+              <li class="topic-item"><input type="checkbox" id="t-lc-ac1"><label for="t-lc-ac1">Satras and Namghars</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-lc-ac2"><label for="t-lc-ac2">Neo-Vaishnavite movement of Srimanta Sankardev</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-lc-ac3"><label for="t-lc-ac3">Bihu: Rongali, Kongali and Bhogali</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-lc-ac4"><label for="t-lc-ac4">Traditional dress, food, ornaments and handicrafts</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-lc-ac5"><label for="t-lc-ac5">Assamese music, dance and theatre</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-lc-ac6"><label for="t-lc-ac6">Sattriya dance and its classical status</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-lc-ac7"><label for="t-lc-ac7">Ethnic communities and cultural traditions of Assam</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-lc-ac8"><label for="t-lc-ac8">Traditional festivals: Ali-Aye-Ligang, Baishagu, Me-Dam-Me-Phi and others</label></li>
+            </ul>
+          </div>
+          <div class="subsection">
+            <h4>Assam Historical and Cultural Heritage</h4>
+            <ul class="topic-list">
+              <li class="topic-item"><input type="checkbox" id="t-lc-ah1"><label for="t-lc-ah1">Ahom monuments and historical sites</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-lc-ah2"><label for="t-lc-ah2">Rang Ghar, Talatal Ghar and Kareng Ghar</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-lc-ah3"><label for="t-lc-ah3">Madan Kamdev, Kamakhya Temple and other heritage sites</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-lc-ah4"><label for="t-lc-ah4">Traditional silk: Muga, Eri and Pat</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-lc-ah5"><label for="t-lc-ah5">GI-tagged products and indigenous crafts</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-lc-ah6"><label for="t-lc-ah6">Museums, archaeological sites and heritage conservation</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-lc-ah7"><label for="t-lc-ah7">Cultural tourism and preservation of traditions</label></li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- 9. Indian Economy and Financial Reforms -->
+      <article class="section-card" id="sec-economy">
+        <button class="section-header" type="button" aria-expanded="true">
+          <div class="section-title-wrap">
+            <h3>9. Indian Economy and Financial Reforms</h3>
+            <span>Fundamentals, Planning, Banking &amp; Public Finance</span>
+          </div>
+          <span class="chevron">▼</span>
+        </button>
+        <div class="section-body">
+          <div class="subsection">
+            <h4>Fundamentals of Indian Economy</h4>
+            <ul class="topic-list">
+              <li class="topic-item"><input type="checkbox" id="t-ec-f1"><label for="t-ec-f1">Nature and structure of Indian economy</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-ec-f2"><label for="t-ec-f2">Economic growth and development</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-ec-f3"><label for="t-ec-f3">GDP, GNP, NNP, national income and per capita income</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-ec-f4"><label for="t-ec-f4">Real GDP versus nominal GDP</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-ec-f5"><label for="t-ec-f5">Economic sectors: primary, secondary and tertiary</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-ec-f6"><label for="t-ec-f6">Poverty, unemployment and inequality</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-ec-f7"><label for="t-ec-f7">Human Development Index and inclusive growth</label></li>
+            </ul>
+          </div>
+          <div class="subsection">
+            <h4>Planning and Economic Development</h4>
+            <ul class="topic-list">
+              <li class="topic-item"><input type="checkbox" id="t-ec-p1"><label for="t-ec-p1">Planning in India and Planning Commission</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-ec-p2"><label for="t-ec-p2">Five-Year Plans and their objectives</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-ec-p3"><label for="t-ec-p3">NITI Aayog: structure, functions and role</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-ec-p4"><label for="t-ec-p4">Liberalization, Privatization and Globalization (LPG)</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-ec-p5"><label for="t-ec-p5">Economic reforms of 1991</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-ec-p6"><label for="t-ec-p6">Structural transformation and development strategies</label></li>
+            </ul>
+          </div>
+          <div class="subsection">
+            <h4>Banking and Financial System</h4>
+            <ul class="topic-list">
+              <li class="topic-item"><input type="checkbox" id="t-ec-b1"><label for="t-ec-b1">Reserve Bank of India: functions and monetary policy</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-ec-b2"><label for="t-ec-b2">Commercial banks, cooperative banks and RRBs</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-ec-b3"><label for="t-ec-b3">Financial inclusion and priority sector lending</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-ec-b4"><label for="t-ec-b4">Banking reforms and nationalization</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-ec-b5"><label for="t-ec-b5">Non-performing assets (NPAs)</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-ec-b6"><label for="t-ec-b6">Digital banking, UPI and fintech</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-ec-b7"><label for="t-ec-b7">Financial literacy and banking regulations</label></li>
+            </ul>
+          </div>
+          <div class="subsection">
+            <h4>Public Finance and Budget</h4>
+            <ul class="topic-list">
+              <li class="topic-item"><input type="checkbox" id="t-ec-pf1"><label for="t-ec-pf1">Union Budget and state budgets</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-ec-pf2"><label for="t-ec-pf2">Revenue receipts and capital receipts</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-ec-pf3"><label for="t-ec-pf3">Revenue expenditure and capital expenditure</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-ec-pf4"><label for="t-ec-pf4">Fiscal deficit, revenue deficit and primary deficit</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-ec-pf5"><label for="t-ec-pf5">Taxation: direct and indirect taxes</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-ec-pf6"><label for="t-ec-pf6">GST: structure, objectives and implementation</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-ec-pf7"><label for="t-ec-pf7">Public debt and government borrowing</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-ec-pf8"><label for="t-ec-pf8">Finance Commission and fiscal federalism</label></li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- 10. Science and Technology -->
+      <article class="section-card" id="sec-scitech">
+        <button class="section-header" type="button" aria-expanded="true">
+          <div class="section-title-wrap">
+            <h3>10. Science and Technology</h3>
+            <span>Basic Science, Indian S&amp;T, Space Technology &amp; Emerging Tech</span>
+          </div>
+          <span class="chevron">▼</span>
+        </button>
+        <div class="section-body">
+          <div class="subsection">
+            <h4>Basic Science</h4>
+            <ul class="topic-list">
+              <li class="topic-item"><input type="checkbox" id="t-st-b1"><label for="t-st-b1">Physics: motion, force, energy, electricity, magnetism, optics and sound</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-st-b2"><label for="t-st-b2">Chemistry: atoms, molecules, elements, compounds, acids, bases, metals and non-metals</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-st-b3"><label for="t-st-b3">Biology: cell structure, genetics, evolution, human physiology and ecology</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-st-b4"><label for="t-st-b4">Units, measurements and scientific instruments</label></li>
+            </ul>
+          </div>
+          <div class="subsection">
+            <h4>Indian Science and Technology Development</h4>
+            <ul class="topic-list">
+              <li class="topic-item"><input type="checkbox" id="t-st-i1"><label for="t-st-i1">Scientific institutions and research organizations</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-st-i2"><label for="t-st-i2">CSIR, DRDO, DST, DBT and Department of Space</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-st-i3"><label for="t-st-i3">Indian scientific achievements and innovations</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-st-i4"><label for="t-st-i4">Science policy and research development</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-st-i5"><label for="t-st-i5">Technology applications in agriculture, industry and governance</label></li>
+            </ul>
+          </div>
+          <div class="subsection">
+            <h4>Space Technology</h4>
+            <ul class="topic-list">
+              <li class="topic-item"><input type="checkbox" id="t-st-s1"><label for="t-st-s1">ISRO: establishment, functions and major achievements</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-st-s2"><label for="t-st-s2">Indian satellite programmes</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-st-s3"><label for="t-st-s3">Communication, navigation and remote sensing satellites</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-st-s4"><label for="t-st-s4">Launch vehicles: PSLV, GSLV and LVM3</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-st-s5"><label for="t-st-s5">Chandrayaan missions and lunar exploration</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-st-s6"><label for="t-st-s6">Mars Orbiter Mission and planetary exploration</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-st-s7"><label for="t-st-s7">Aditya-L1 and solar observation</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-st-s8"><label for="t-st-s8">Gaganyaan and human spaceflight programme</label></li>
+            </ul>
+          </div>
+          <div class="subsection">
+            <h4>Emerging &amp; Clean Technologies</h4>
+            <ul class="topic-list">
+              <li class="topic-item"><input type="checkbox" id="t-st-o1"><label for="t-st-o1">Digital governance and e-governance</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-st-o2"><label for="t-st-o2">Quantum technology</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-st-o3"><label for="t-st-o3">Semiconductor technology</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-st-o4"><label for="t-st-o4">Renewable energy and energy storage</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-st-o5"><label for="t-st-o5">Electric vehicles</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-st-o6"><label for="t-st-o6">Green hydrogen</label></li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- 11. Indian Polity and Constitution -->
+      <article class="section-card" id="sec-indian-polity">
+        <button class="section-header" type="button" aria-expanded="true">
+          <div class="section-title-wrap">
+            <h3>11. Indian Polity and Constitution</h3>
+            <span>Constitutional Framework, Union &amp; State Executive, Judiciary, Federalism &amp; Bodies</span>
+          </div>
+          <span class="chevron">▼</span>
+        </button>
+        <div class="section-body">
+          <div class="subsection">
+            <h4>Constitutional Framework</h4>
+            <ul class="topic-list">
+              <li class="topic-item"><input type="checkbox" id="t-ip-cf1"><label for="t-ip-cf1">Historical background and Constituent Assembly</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-ip-cf2"><label for="t-ip-cf2">Preamble and salient features of the Indian Constitution</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-ip-cf3"><label for="t-ip-cf3">Fundamental Rights (Articles 12–35)</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-ip-cf4"><label for="t-ip-cf4">Directive Principles of State Policy (DPSP)</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-ip-cf5"><label for="t-ip-cf5">Fundamental Duties (Article 51A)</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-ip-cf6"><label for="t-ip-cf6">Constitutional Amendments and Basic Structure Doctrine</label></li>
+            </ul>
+          </div>
+          <div class="subsection">
+            <h4>Union and State Executive &amp; Legislature</h4>
+            <ul class="topic-list">
+              <li class="topic-item"><input type="checkbox" id="t-ip-ex1"><label for="t-ip-ex1">President and Vice-President: powers and functions</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-ip-ex2"><label for="t-ip-ex2">Prime Minister and Union Council of Ministers</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-ip-ex3"><label for="t-ip-ex3">Parliament: Lok Sabha, Rajya Sabha and legislative procedures</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-ip-ex4"><label for="t-ip-ex4">Parliamentary committees and privileges</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-ip-ex5"><label for="t-ip-ex5">Governor, Chief Minister and State Legislature</label></li>
+            </ul>
+          </div>
+          <div class="subsection">
+            <h4>Judiciary and Federalism</h4>
+            <ul class="topic-list">
+              <li class="topic-item"><input type="checkbox" id="t-ip-jf1"><label for="t-ip-jf1">Supreme Court and High Courts: jurisdiction and powers</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-ip-jf2"><label for="t-ip-jf2">Judicial Review, Judicial Activism and PIL</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-ip-jf3"><label for="t-ip-jf3">Centre-State relations: legislative, administrative and financial</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-ip-jf4"><label for="t-ip-jf4">Emergency provisions (Articles 352, 356, 360)</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-ip-jf5"><label for="t-ip-jf5">Special provisions for states (Sixth Schedule and Article 371)</label></li>
+            </ul>
+          </div>
+          <div class="subsection">
+            <h4>Constitutional &amp; Statutory Bodies</h4>
+            <ul class="topic-list">
+              <li class="topic-item"><input type="checkbox" id="t-ip-cb1"><label for="t-ip-cb1">Election Commission of India</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-ip-cb2"><label for="t-ip-cb2">UPSC and State Public Service Commissions</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-ip-cb3"><label for="t-ip-cb3">Comptroller and Auditor General (CAG) and Finance Commission</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-ip-cb4"><label for="t-ip-cb4">Statutory and regulatory bodies: NHRC, CVC, Lokpal and NITI Aayog</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-ip-cb5"><label for="t-ip-cb5">Local Self-Government: 73rd and 74th Constitutional Amendments</label></li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- 12. Political and Administrative System of Assam -->
+      <article class="section-card" id="sec-assam-polity">
+        <button class="section-header" type="button" aria-expanded="true">
+          <div class="section-title-wrap">
+            <h3>12. Political and Administrative System of Assam</h3>
+            <span>Constitutional Structure, Administration, Local Self-Government &amp; Developments</span>
+          </div>
+          <span class="chevron">▼</span>
+        </button>
+        <div class="section-body">
+          <div class="subsection">
+            <h4>Constitutional and Political Structure</h4>
+            <ul class="topic-list">
+              <li class="topic-item"><input type="checkbox" id="t-ap-c1"><label for="t-ap-c1">Constitutional provisions relating to Assam</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-ap-c2"><label for="t-ap-c2">Governor: appointment, powers and functions</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-ap-c3"><label for="t-ap-c3">Chief Minister and Council of Ministers</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-ap-c4"><label for="t-ap-c4">Assam Legislative Assembly: composition, powers and functions</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-ap-c5"><label for="t-ap-c5">Speaker, Deputy Speaker and legislative procedures</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-ap-c6"><label for="t-ap-c6">Assam's representation in Lok Sabha and Rajya Sabha</label></li>
+            </ul>
+          </div>
+          <div class="subsection">
+            <h4>Administrative Structure</h4>
+            <ul class="topic-list">
+              <li class="topic-item"><input type="checkbox" id="t-ap-a1"><label for="t-ap-a1">State Secretariat and departmental administration</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-ap-a2"><label for="t-ap-a2">Chief Secretary and administrative hierarchy</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-ap-a3"><label for="t-ap-a3">Assam Public Service Commission (APSC)</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-ap-a4"><label for="t-ap-a4">Subdivision, revenue circle and block administration</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-ap-a5"><label for="t-ap-a5">Role of administrative and executive officers</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-ap-a6"><label for="t-ap-a6">Police administration and law enforcement</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-ap-a7"><label for="t-ap-a7">Development administration and public service delivery</label></li>
+            </ul>
+          </div>
+          <div class="subsection">
+            <h4>Local Self-Government</h4>
+            <ul class="topic-list">
+              <li class="topic-item"><input type="checkbox" id="t-ap-l1"><label for="t-ap-l1">Panchayati Raj Institutions</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-ap-l2"><label for="t-ap-l2">73rd Constitutional Amendment</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-ap-l3"><label for="t-ap-l3">Gram Panchayat, Anchalik Panchayat and Zilla Parishad</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-ap-l4"><label for="t-ap-l4">Municipal corporations, municipalities and town committees</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-ap-l5"><label for="t-ap-l5">74th Constitutional Amendment</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-ap-l6"><label for="t-ap-l6">Functions of local bodies</label></li>
+            </ul>
+          </div>
+          <div class="subsection">
+            <h4>Political and Administrative Developments</h4>
+            <ul class="topic-list">
+              <li class="topic-item"><input type="checkbox" id="t-ap-d1"><label for="t-ap-d1">Assam Accord, 1985</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-ap-d2"><label for="t-ap-d2">Citizenship and migration issue</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-ap-d3"><label for="t-ap-d3">Delimitation and electoral process</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-ap-d4"><label for="t-ap-d4">Assam's political movements</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-ap-d5"><label for="t-ap-d5">Election Commissions</label></li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- PART II -->
+      <section class="part-banner part-2" id="sec-current-affairs">
+        <span class="part-meta">Part II · 20 Marks</span>
+        <h2>Current Affairs</h2>
+        <p>Listed in the syllabus as <strong>Part-II Current Affairs (20 Marks)</strong>. No separate sub-topic breakdown is provided in the source PDF; this section is reserved for state (Assam), national, and international current events, policies, and developments.</p>
+      </section>
+
+      <!-- PART III -->
+      <section class="part-banner part-3" id="part-3">
+        <span class="part-meta">Part III · 10 Marks</span>
+        <h2>General Aptitude</h2>
+        <p>Covers Logical Reasoning and Analytical Ability, Quantitative Aptitude, Decision-Making and Problem-Solving Skills, and Interpersonal and Communicative Skills.</p>
+      </section>
+
+      <!-- 1. Logical Reasoning -->
+      <article class="section-card" id="sec-logical-reasoning">
+        <button class="section-header" type="button" aria-expanded="true">
+          <div class="section-title-wrap">
+            <h3>1. Logical Reasoning and Analytical Ability</h3>
+            <span>12 topics</span>
+          </div>
+          <span class="chevron">▼</span>
+        </button>
+        <div class="section-body">
+          <div class="subsection">
+            <h4>Topics</h4>
+            <ul class="topic-list">
+              <li class="topic-item"><input type="checkbox" id="t-lr-1"><label for="t-lr-1">Analogy, Classification and Odd One Out</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-lr-2"><label for="t-lr-2">Coding-Decoding</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-lr-3"><label for="t-lr-3">Number and Alphabet Series</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-lr-4"><label for="t-lr-4">Logical Deduction and Syllogism</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-lr-5"><label for="t-lr-5">Statement, Assumption and Conclusion</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-lr-6"><label for="t-lr-6">Blood Relations and Family Tree</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-lr-7"><label for="t-lr-7">Direction Sense and Distance</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-lr-8"><label for="t-lr-8">Ranking, Ordering and Sequencing</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-lr-9"><label for="t-lr-9">Seating Arrangement and Logical Puzzles</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-lr-10"><label for="t-lr-10">Calendar and Clock Reasoning</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-lr-11"><label for="t-lr-11">Venn Diagrams and Data Sufficiency</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-lr-12"><label for="t-lr-12">Non-Verbal Reasoning and Figure Analysis</label></li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- 2. Quantitative Aptitude -->
+      <article class="section-card" id="sec-quant">
+        <button class="section-header" type="button" aria-expanded="true">
+          <div class="section-title-wrap">
+            <h3>2. Quantitative Aptitude</h3>
+            <span>16 topics</span>
+          </div>
+          <span class="chevron">▼</span>
+        </button>
+        <div class="section-body">
+          <div class="subsection">
+            <h4>Topics</h4>
+            <ul class="topic-list">
+              <li class="topic-item"><input type="checkbox" id="t-qa-1"><label for="t-qa-1">Number System and Simplification</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-qa-2"><label for="t-qa-2">LCM and HCF</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-qa-3"><label for="t-qa-3">Percentage</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-qa-4"><label for="t-qa-4">Ratio and Proportion</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-qa-5"><label for="t-qa-5">Average</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-qa-6"><label for="t-qa-6">Profit, Loss and Discount</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-qa-7"><label for="t-qa-7">Simple and Compound Interest</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-qa-8"><label for="t-qa-8">Time and Work</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-qa-9"><label for="t-qa-9">Time, Speed and Distance</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-qa-10"><label for="t-qa-10">Problems on Ages</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-qa-11"><label for="t-qa-11">Mixture and Alligation</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-qa-12"><label for="t-qa-12">Algebra and Linear Equations</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-qa-13"><label for="t-qa-13">Geometry and Mensuration</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-qa-14"><label for="t-qa-14">Probability and Permutation-Combination</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-qa-15"><label for="t-qa-15">Statistics: Mean, Median and Mode</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-qa-16"><label for="t-qa-16">Data Interpretation: Tables, Graphs and Charts</label></li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- 3. Decision-Making and Problem-Solving Skills -->
+      <article class="section-card" id="sec-decision">
+        <button class="section-header" type="button" aria-expanded="true">
+          <div class="section-title-wrap">
+            <h3>3. Decision-Making and Problem-Solving Skills</h3>
+            <span>12 topics</span>
+          </div>
+          <span class="chevron">▼</span>
+        </button>
+        <div class="section-body">
+          <div class="subsection">
+            <h4>Topics</h4>
+            <ul class="topic-list">
+              <li class="topic-item"><input type="checkbox" id="t-dm-1"><label for="t-dm-1">Fundamentals and Process of Decision-Making</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-dm-2"><label for="t-dm-2">Rational and Logical Decision-Making</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-dm-3"><label for="t-dm-3">Problem Identification and Analysis</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-dm-4"><label for="t-dm-4">Critical Thinking and Analytical Evaluation</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-dm-5"><label for="t-dm-5">Root Cause Analysis</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-dm-6"><label for="t-dm-6">Decision-Making Under Risk and Uncertainty</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-dm-7"><label for="t-dm-7">Situation-Based Judgment and Case Studies</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-dm-8"><label for="t-dm-8">Problem-Solving Techniques and Strategies</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-dm-9"><label for="t-dm-9">Conflict Resolution and Negotiation</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-dm-10"><label for="t-dm-10">Prioritization and Resource Management</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-dm-11"><label for="t-dm-11">Ethical Decision-Making</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-dm-12"><label for="t-dm-12">Decision-Making in Educational and Administrative Situations</label></li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- 4. Interpersonal and Communicative Skills -->
+      <article class="section-card" id="sec-interpersonal">
+        <button class="section-header" type="button" aria-expanded="true">
+          <div class="section-title-wrap">
+            <h3>4. Interpersonal and Communicative Skills</h3>
+            <span>12 topics</span>
+          </div>
+          <span class="chevron">▼</span>
+        </button>
+        <div class="section-body">
+          <div class="subsection">
+            <h4>Topics</h4>
+            <ul class="topic-list">
+              <li class="topic-item"><input type="checkbox" id="t-ic-1"><label for="t-ic-1">Fundamentals and Process of Communication</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-ic-2"><label for="t-ic-2">Types of Communication: Verbal, Non-Verbal and Written</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-ic-3"><label for="t-ic-3">Effective Listening and Feedback</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-ic-4"><label for="t-ic-4">Interpersonal Relationships and Social Skills</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-ic-5"><label for="t-ic-5">Body Language and Non-Verbal Communication</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-ic-6"><label for="t-ic-6">Communication Barriers and Their Removal</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-ic-7"><label for="t-ic-7">Group Discussion and Teamwork</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-ic-8"><label for="t-ic-8">Leadership and Collaboration</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-ic-9"><label for="t-ic-9">Conflict Management and Negotiation</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-ic-10"><label for="t-ic-10">Emotional Intelligence and Empathy</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-ic-11"><label for="t-ic-11">Professional and Official Communication</label></li>
+              <li class="topic-item"><input type="checkbox" id="t-ic-12"><label for="t-ic-12">Communication Skills in Teaching and Library Administration</label></li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+    </main>
+  </div>
+
+  <div id="studyModalBackdrop" class="study-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="studyModalTitle">
+    <div class="study-modal">
+      <div class="study-modal-header">
+        <div>
+          <div id="studyModalSection" class="study-modal-section"></div>
+          <h2 id="studyModalTitle"></h2>
+        </div>
+        <div class="study-modal-actions">
+          <button id="studyMarkDoneBtn" class="btn" type="button">Mark Studied</button>
+          <button id="studyCloseBtn" class="btn" type="button" aria-label="Close study modal">Close ✕</button>
+        </div>
+      </div>
+      <div id="studyModalBody" class="study-modal-body"></div>
+    </div>
+  </div>
+
+  <div id="imgLightbox" class="img-lightbox" role="dialog" aria-modal="true" aria-label="Source Page Preview">
+    <img id="imgLightboxImg" src="" alt="" />
+    <div id="imgLightboxCaption" class="img-lightbox-caption"></div>
+  </div>
+
+  <div id="pdfModalBackdrop" class="pdf-modal-backdrop" role="dialog" aria-modal="true" aria-label="Built-in PDF Reader">
+    <div class="pdf-modal">
+      <div class="pdf-toolbar">
+        <select id="pdfSelect" class="pdf-select" aria-label="Select PDF document"></select>
+        <label for="pdfPageInput" style="font-size:0.82rem;color:var(--text-muted);font-weight:600;">Page</label>
+        <input id="pdfPageInput" class="pdf-page-input" type="number" min="1" value="1" />
+        <button id="pdfGoBtn" class="btn" type="button">Go</button>
+        <a id="pdfNewTabLink" class="btn" href="#" target="_blank" rel="noopener" style="text-decoration:none;">Open Tab ↗</a>
+        <button id="pdfCloseBtn" class="btn btn-primary" type="button">Close</button>
+      </div>
+      <iframe id="pdfFrame" class="pdf-frame" title="PDF Reader"></iframe>
+    </div>
+  </div>
+
+  <script src="materials/assam-history.js"></script>
+  <script src="materials/assam-history-modern.js"></script>
+  <script src="materials/assam-history-visuals.js"></script>
+  <script>
+    (function () {
+      const STORAGE_KEY = 'asst_prof_syllabus_progress_v1';
+      const checkboxes = Array.from(document.querySelectorAll('input[type="checkbox"]'));
+      const progressText = document.getElementById('progressText');
+      const progressFill = document.getElementById('progressFill');
+      const searchInput = document.getElementById('searchInput');
+      const expandAllBtn = document.getElementById('expandAllBtn');
+      const collapseAllBtn = document.getElementById('collapseAllBtn');
+      const resetProgressBtn = document.getElementById('resetProgressBtn');
+      const sectionCards = Array.from(document.querySelectorAll('.section-card'));
+
+      function loadProgress() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+          checkboxes.forEach((cb) => {
+            if (saved[cb.id]) cb.checked = true;
+          });
+        } catch (e) {
+          // Ignore storage errors
+        }
+        updateProgressUI();
+      }
+
+      function saveProgress() {
+        const state = {};
+        checkboxes.forEach((cb) => {
+          if (cb.checked) state[cb.id] = true;
+        });
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {
+          // Ignore storage errors
+        }
+      }
+
+      function updateProgressUI() {
+        const total = checkboxes.length;
+        const done = checkboxes.filter((cb) => cb.checked).length;
+        const pct = total ? Math.round((done / total) * 100) : 0;
+        progressText.textContent = `${done} / ${total} (${pct}%)`;
+        progressFill.style.width = `${pct}%`;
+      }
+
+      checkboxes.forEach((cb) => {
+        cb.addEventListener('change', () => {
+          saveProgress();
+          updateProgressUI();
+        });
+      });
+
+      sectionCards.forEach((card) => {
+        const btn = card.querySelector('.section-header');
+        btn.addEventListener('click', () => {
+          const collapsed = card.classList.toggle('collapsed');
+          btn.setAttribute('aria-expanded', String(!collapsed));
+        });
+      });
+
+      expandAllBtn.addEventListener('click', () => {
+        sectionCards.forEach((card) => {
+          card.classList.remove('collapsed');
+          card.querySelector('.section-header').setAttribute('aria-expanded', 'true');
+        });
+      });
+
+      collapseAllBtn.addEventListener('click', () => {
+        sectionCards.forEach((card) => {
+          card.classList.add('collapsed');
+          card.querySelector('.section-header').setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      resetProgressBtn.addEventListener('click', () => {
+        checkboxes.forEach((cb) => { cb.checked = false; });
+        saveProgress();
+        updateProgressUI();
+      });
+
+      searchInput.addEventListener('input', () => {
+        const q = searchInput.value.trim().toLowerCase();
+        sectionCards.forEach((card) => {
+          const items = Array.from(card.querySelectorAll('.topic-item'));
+          const rows = Array.from(card.querySelectorAll('tbody tr'));
+          let visibleCount = 0;
+
+          items.forEach((item) => {
+            const match = !q || item.textContent.toLowerCase().includes(q);
+            item.classList.toggle('hidden-by-filter', !match);
+            if (match) visibleCount++;
+          });
+
+          rows.forEach((row) => {
+            const match = !q || row.textContent.toLowerCase().includes(q);
+            row.style.display = match ? '' : 'none';
+            if (match) visibleCount++;
+          });
+
+          const headerMatch = !q || card.querySelector('h3').textContent.toLowerCase().includes(q);
+          if (headerMatch && q) {
+            items.forEach((item) => item.classList.remove('hidden-by-filter'));
+            rows.forEach((row) => { row.style.display = ''; });
+            visibleCount = items.length + rows.length;
+          }
+
+          card.classList.toggle('hidden-by-filter', q && visibleCount === 0);
+          if (q && visibleCount > 0) {
+            card.classList.remove('collapsed');
+            card.querySelector('.section-header').setAttribute('aria-expanded', 'true');
+          }
+        });
+      });
+
+      const mainContainer = document.querySelector('.main');
+      const navLinks = Array.from(document.querySelectorAll('.sidebar .nav-list a'));
+
+      navLinks.forEach((link) => {
+        link.addEventListener('click', (e) => {
+          const targetId = link.getAttribute('href');
+          if (!targetId || !targetId.startsWith('#')) return;
+          const targetEl = document.querySelector(targetId);
+          if (!targetEl) return;
+
+          e.preventDefault();
+          navLinks.forEach((l) => l.classList.remove('active'));
+          link.classList.add('active');
+
+          if (targetEl.classList.contains('section-card') && targetEl.classList.contains('collapsed')) {
+            targetEl.classList.remove('collapsed');
+            const headerBtn = targetEl.querySelector('.section-header');
+            if (headerBtn) headerBtn.setAttribute('aria-expanded', 'true');
+          }
+
+          if (window.innerWidth > 900 && mainContainer) {
+            const topOffset = mainContainer.scrollTop + (targetEl.getBoundingClientRect().top - mainContainer.getBoundingClientRect().top);
+            mainContainer.scrollTo({ top: topOffset, behavior: 'smooth' });
+          } else {
+            targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        });
+      });
+
+      const studyModalBackdrop = document.getElementById('studyModalBackdrop');
+      const studyModalSection = document.getElementById('studyModalSection');
+      const studyModalTitle = document.getElementById('studyModalTitle');
+      const studyModalBody = document.getElementById('studyModalBody');
+      const studyCloseBtn = document.getElementById('studyCloseBtn');
+      const studyMarkDoneBtn = document.getElementById('studyMarkDoneBtn');
+      let activeTopicId = null;
+
+      function syncStudyDoneBtn() {
+        if (!activeTopicId) return;
+        const cb = document.getElementById(activeTopicId);
+        const isDone = cb ? cb.checked : false;
+        studyMarkDoneBtn.textContent = isDone ? 'Studied ✓' : 'Mark Studied';
+        studyMarkDoneBtn.style.background = isDone ? '#dcfce7' : '';
+        studyMarkDoneBtn.style.borderColor = isDone ? '#16a34a' : '';
+      }
+
+      function openStudyModal(topicId) {
+        const data = (window.STUDY_MATERIALS || {})[topicId];
+        if (!data) return;
+        activeTopicId = topicId;
+        studyModalSection.textContent = data.section || '';
+        studyModalTitle.textContent = data.title || '';
+
+        let html = '';
+        if (data.overview) {
+          html += `<div class="study-overview">${data.overview}</div>`;
+        }
+
+        (data.blocks || []).forEach((block) => {
+          const pts = (block.points || []).map((p) => `<li>${p}</li>`).join('');
+          html += `<div class="study-block"><h3>${block.heading}</h3><ul>${pts}</ul></div>`;
+        });
+
+        if (data.table && data.table.headers && data.table.rows) {
+          const ths = data.table.headers.map((h) => `<th>${h}</th>`).join('');
+          const trs = data.table.rows
+            .map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join('')}</tr>`)
+            .join('');
+          html += `<div class="study-block"><h3>Quick Comparison</h3><div class="table-wrap"><table><thead><tr>${ths}</tr></thead><tbody>${trs}</tbody></table></div></div>`;
+        }
+
+        if (data.diagrams && data.diagrams.length) {
+          html += `<div class="study-block"><h3>Diagrams, Maps &amp; Figures</h3><div class="diagram-grid">`;
+          data.diagrams.forEach((d) => {
+            html += `<div class="diagram-card"><h4>${d.title || ''}</h4><div class="diagram-svg-wrap">${d.svg || ''}</div>${d.caption ? `<div class="diagram-caption">${d.caption}</div>` : ''}</div>`;
+          });
+          html += `</div></div>`;
+        }
+
+        if (data.mcqs && data.mcqs.length) {
+          html += `<div class="study-block"><h3>Practice Questions</h3>`;
+          data.mcqs.forEach((m, qIdx) => {
+            const opts = m.options
+              .map((opt, oIdx) => `<button type="button" class="mcq-opt" data-q="${qIdx}" data-o="${oIdx}">${opt}</button>`)
+              .join('');
+            html += `<div class="mcq-card" style="margin-bottom:0.75rem;"><div class="mcq-q">Q${qIdx + 1}. ${m.q}</div><div class="mcq-options">${opts}</div><div class="mcq-exp" id="mcq-exp-${qIdx}">${m.explanation || ''}</div></div>`;
+          });
+          html += `</div>`;
+        }
+
+        if (data.sources && data.sources.length) {
+          html += `<div class="study-block"><h3>Actual Source Screenshots &amp; PDF Pages (Click Image to Zoom · Click PDF to Read Full Page)</h3><div class="source-grid">`;
+          data.sources.forEach((s) => {
+            const pdfRef = resolvePdfFromSource(s.src);
+            const pdfBtnHtml = pdfRef
+              ? `<button type="button" class="source-pdf-btn" data-pdf="${pdfRef.file}" data-page="${pdfRef.page}" title="Open actual PDF at page ${pdfRef.page}">PDF p.${pdfRef.page} →</button>`
+              : '';
+            html += `<div class="source-card" data-src="${s.src}" data-label="${s.label || ''}"><img src="${s.src}" alt="${s.label || 'Source page'}" loading="lazy" /><div class="source-card-footer"><div class="source-label">${s.label || ''}</div>${pdfBtnHtml}</div></div>`;
+          });
+          html += `</div></div>`;
+        }
+
+        studyModalBody.innerHTML = html;
+        studyModalBody.scrollTop = 0;
+
+        studyModalBody.querySelectorAll('.source-pdf-btn').forEach((btn) => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            openPdfReader(btn.dataset.pdf, Number(btn.dataset.page || 1));
+          });
+        });
+
+        studyModalBody.querySelectorAll('.source-card').forEach((card) => {
+          card.addEventListener('click', () => {
+            const lb = document.getElementById('imgLightbox');
+            const lbImg = document.getElementById('imgLightboxImg');
+            const lbCap = document.getElementById('imgLightboxCaption');
+            if (!lb || !lbImg) return;
+            lbImg.src = card.dataset.src || '';
+            lbImg.alt = card.dataset.label || '';
+            if (lbCap) lbCap.textContent = card.dataset.label || '';
+            lb.classList.add('open');
+          });
+        });
+
+        studyModalBody.querySelectorAll('.mcq-opt').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const qIdx = Number(btn.dataset.q);
+            const oIdx = Number(btn.dataset.o);
+            const mcq = data.mcqs[qIdx];
+            const card = btn.closest('.mcq-card');
+            card.querySelectorAll('.mcq-opt').forEach((b, idx) => {
+              b.classList.remove('correct', 'wrong');
+              if (idx === mcq.answer) b.classList.add('correct');
+              else if (idx === oIdx) b.classList.add('wrong');
+            });
+            const exp = card.querySelector('.mcq-exp');
+            if (exp) exp.classList.add('show');
+          });
+        });
+
+        syncStudyDoneBtn();
+        studyModalBackdrop.classList.add('open');
+      }
+
+      const openStudyBtn = document.getElementById('openStudyBtn');
+
+      function attachStudyButtons() {
+        const materials = window.STUDY_MATERIALS || {};
+        const keys = Object.keys(materials);
+        if (openStudyBtn) {
+          openStudyBtn.textContent = `Study Notes (${keys.length})`;
+          openStudyBtn.disabled = keys.length === 0;
+          openStudyBtn.addEventListener('click', () => {
+            if (keys.length) openStudyModal(keys[0]);
+          });
+        }
+        keys.forEach((topicId) => {
+          const cb = document.getElementById(topicId);
+          if (!cb) return;
+          const item = cb.closest('.topic-item');
+          if (!item || item.querySelector('.study-btn')) return;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'study-btn';
+          btn.textContent = 'Study →';
+          btn.addEventListener('click', () => openStudyModal(topicId));
+          item.appendChild(btn);
+        });
+      }
+
+      const PDF_LIBRARY = [
+        { label: 'Swadesh Adhyayan Class XI (Assam History & Geography)', file: 'downloads/swaesh_sdhyan_11.pdf', defaultPage: 78 },
+        { label: 'Swadesh Adhyayan Class XII (1826–1985 & Industries)', file: 'downloads/Sunil-Swadesh-Adhayan-XII-Eng.pdf', defaultPage: 86 },
+        { label: 'A History of Assam — Edward Gait (1906)', file: 'downloads/assam_history/A_History_of_Assam_Edward_Gait_1906.pdf', defaultPage: 1 },
+        { label: 'Official Assistant Professor Syllabus', file: 'Detailed_syllabus_of_Asst_Prof-ipna7x.pdf', defaultPage: 1 },
+        { label: 'SPM Assam History Part 1 (Sources & Ancient)', file: 'SPM/Assam/Foundation_APSC_March26_Working_Professionals_Batch/Vod_Course_2/Assam_Topics_Crash_course/PDF_Notes/New_Assam_History_Foundation_P-1_.pdf', defaultPage: 1 },
+        { label: 'SPM Assam History Part 2 (Ancient Admin & Society)', file: 'SPM/Assam/Foundation_APSC_March26_Working_Professionals_Batch/Vod_Course_2/Assam_Topics_Crash_course/PDF_Notes/New_Assam_History_Foundation_P-2_.pdf', defaultPage: 1 },
+        { label: 'SPM Assam History Part 3 (Chutia, Kachari, Koch)', file: 'SPM/Assam/Foundation_APSC_March26_Working_Professionals_Batch/Vod_Course_2/Assam_Topics_Crash_course/PDF_Notes/New_Assam_History_Foundation_P-3_.pdf', defaultPage: 1 },
+        { label: 'SPM Assam History Part 4 (Sukapha, Suhungmung, Paik)', file: 'SPM/Assam/Foundation_APSC_March26_Working_Professionals_Batch/Vod_Course_2/Assam_Topics_Crash_course/PDF_Notes/New_Assam_History_Foundation_P-4_.pdf', defaultPage: 1 },
+        { label: 'SPM Assam History Part 5 (Saraighat & Moamoria)', file: 'SPM/Assam/Foundation_APSC_March26_Working_Professionals_Batch/Vod_Course_2/Assam_Topics_Crash_course/PDF_Notes/New_Assam_History_Foundation_P-5_.pdf', defaultPage: 1 },
+        { label: 'SPM Assam History Part 6 (Moamoria, Burmese, Yandabo)', file: 'SPM/Assam/Foundation_APSC_March26_Working_Professionals_Batch/Vod_Course_2/Assam_Topics_Crash_course/PDF_Notes/New_Assam_History_Foundation_P-6_.pdf', defaultPage: 1 },
+        { label: 'SPM Assam History Part 7 (Modern Assam History)', file: 'SPM/Assam/Foundation_APSC_March26_Working_Professionals_Batch/Vod_Course_2/Assam_Topics_Crash_course/PDF_Notes/New_Assam_History_Foundation_P-7_.pdf', defaultPage: 1 },
+        { label: 'SPM Mains GS-V Assam History', file: 'SPM/Assam/Foundation_APSC_March26_Working_Professionals_Batch/Vod_Course_1/ASSAM_PART/PDF_Notes/MAINS_ASSAM_2026_-_Assam_History.pdf', defaultPage: 1 },
+        { label: 'SPM CCE 2025 Assam History One-Liners', file: 'SPM/Assam/Foundation_APSC_March26_Working_Professionals_Batch/Vod_Course_2/Assam_Topics_Crash_course/PDF_Notes/CCE_2025_-_ONE_LINERS_ASSAM_HISTORY.pdf', defaultPage: 1 }
+      ];
+
+      function resolvePdfFromSource(src) {
+        if (!src) return null;
+        let m = src.match(/sa11-(\d+)\.jpg$/);
+        if (m) return { file: PDF_LIBRARY[0].file, page: Number(m[1]) };
+        m = src.match(/sa12-(\d+)\.jpg$/);
+        if (m) return { file: PDF_LIBRARY[1].file, page: Number(m[1]) };
+        m = src.match(/spm_p([1-7])-(\d+)\.jpg$/);
+        if (m) {
+          const partIdx = Number(m[1]) + 3;
+          return { file: PDF_LIBRARY[partIdx].file, page: Number(m[2]) };
+        }
+        return null;
+      }
+
+      const pdfModalBackdrop = document.getElementById('pdfModalBackdrop');
+      const pdfSelect = document.getElementById('pdfSelect');
+      const pdfPageInput = document.getElementById('pdfPageInput');
+      const pdfGoBtn = document.getElementById('pdfGoBtn');
+      const pdfNewTabLink = document.getElementById('pdfNewTabLink');
+      const pdfCloseBtn = document.getElementById('pdfCloseBtn');
+      const pdfFrame = document.getElementById('pdfFrame');
+      const openPdfBtn = document.getElementById('openPdfBtn');
+
+      if (pdfSelect) {
+        PDF_LIBRARY.forEach((item) => {
+          const opt = document.createElement('option');
+          opt.value = item.file;
+          opt.textContent = item.label;
+          pdfSelect.appendChild(opt);
+        });
+      }
+
+      function loadPdfInFrame(file, page) {
+        const p = Math.max(1, Number(page) || 1);
+        const url = `${file}#page=${p}`;
+        if (pdfSelect) pdfSelect.value = file;
+        if (pdfPageInput) pdfPageInput.value = p;
+        if (pdfNewTabLink) pdfNewTabLink.href = url;
+        if (pdfFrame) pdfFrame.src = url;
+      }
+
+      function openPdfReader(file, page) {
+        const targetFile = file || PDF_LIBRARY[0].file;
+        const entry = PDF_LIBRARY.find((x) => x.file === targetFile) || PDF_LIBRARY[0];
+        loadPdfInFrame(entry.file, page || entry.defaultPage || 1);
+        if (pdfModalBackdrop) pdfModalBackdrop.classList.add('open');
+      }
+
+      if (openPdfBtn) openPdfBtn.addEventListener('click', () => openPdfReader());
+      if (pdfSelect) {
+        pdfSelect.addEventListener('change', () => {
+          const entry = PDF_LIBRARY.find((x) => x.file === pdfSelect.value);
+          loadPdfInFrame(pdfSelect.value, entry ? entry.defaultPage : 1);
+        });
+      }
+      if (pdfGoBtn) pdfGoBtn.addEventListener('click', () => loadPdfInFrame(pdfSelect.value, pdfPageInput.value));
+      if (pdfPageInput) {
+        pdfPageInput.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') loadPdfInFrame(pdfSelect.value, pdfPageInput.value);
+        });
+      }
+      if (pdfCloseBtn) pdfCloseBtn.addEventListener('click', () => pdfModalBackdrop.classList.remove('open'));
+      if (pdfModalBackdrop) {
+        pdfModalBackdrop.addEventListener('click', (e) => {
+          if (e.target === pdfModalBackdrop) pdfModalBackdrop.classList.remove('open');
+        });
+      }
+
+      const imgLightbox = document.getElementById('imgLightbox');
+      if (imgLightbox) {
+        imgLightbox.addEventListener('click', () => imgLightbox.classList.remove('open'));
+      }
+      studyCloseBtn.addEventListener('click', () => studyModalBackdrop.classList.remove('open'));
+      studyModalBackdrop.addEventListener('click', (e) => {
+        if (e.target === studyModalBackdrop) studyModalBackdrop.classList.remove('open');
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          if (imgLightbox && imgLightbox.classList.contains('open')) imgLightbox.classList.remove('open');
+          else if (pdfModalBackdrop && pdfModalBackdrop.classList.contains('open')) pdfModalBackdrop.classList.remove('open');
+          else studyModalBackdrop.classList.remove('open');
+        }
+      });
+
+      studyMarkDoneBtn.addEventListener('click', () => {
+        if (!activeTopicId) return;
+        const cb = document.getElementById(activeTopicId);
+        if (!cb) return;
+        cb.checked = !cb.checked;
+        saveProgress();
+        updateProgressUI();
+        syncStudyDoneBtn();
+      });
+
+      attachStudyButtons();
+      loadProgress();
+    })();
+  </script>
+</body>
+</html>
