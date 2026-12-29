@@ -741,6 +741,10 @@
       display: flex;
     }
 
+    .pdf-modal-backdrop.is-fullscreen {
+      padding: 0;
+    }
+
     .pdf-modal {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -751,6 +755,13 @@
       flex-direction: column;
       overflow: hidden;
       box-shadow: 0 24px 60px rgba(15, 23, 42, 0.35);
+    }
+
+    .pdf-modal-backdrop.is-fullscreen .pdf-modal {
+      width: 100vw;
+      height: 100vh;
+      border-radius: 0;
+      border: none;
     }
 
     .pdf-toolbar {
@@ -1673,6 +1684,7 @@
         <input id="pdfPageInput" class="pdf-page-input" type="number" min="1" value="1" />
         <button id="pdfGoBtn" class="btn" type="button">Go</button>
         <a id="pdfNewTabLink" class="btn" href="#" target="_blank" rel="noopener" style="text-decoration:none;">Open Tab ↗</a>
+        <button id="pdfFullscreenBtn" class="btn" type="button" title="Toggle fullscreen">⛶ Fullscreen</button>
         <button id="pdfCloseBtn" class="btn btn-primary" type="button">Close</button>
       </div>
       <iframe id="pdfFrame" class="pdf-frame" title="PDF Reader"></iframe>
@@ -2001,9 +2013,37 @@
       const pdfPageInput = document.getElementById('pdfPageInput');
       const pdfGoBtn = document.getElementById('pdfGoBtn');
       const pdfNewTabLink = document.getElementById('pdfNewTabLink');
+      const pdfFullscreenBtn = document.getElementById('pdfFullscreenBtn');
       const pdfCloseBtn = document.getElementById('pdfCloseBtn');
       const pdfFrame = document.getElementById('pdfFrame');
       const openPdfBtn = document.getElementById('openPdfBtn');
+
+      function setPdfFullscreen(on) {
+        if (!pdfModalBackdrop) return;
+        pdfModalBackdrop.classList.toggle('is-fullscreen', on);
+        if (pdfFullscreenBtn) {
+          pdfFullscreenBtn.textContent = on ? '✕ Exit Fullscreen' : '⛶ Fullscreen';
+        }
+        if (on && pdfModalBackdrop.requestFullscreen && !document.fullscreenElement) {
+          pdfModalBackdrop.requestFullscreen().catch(() => {});
+        } else if (!on && document.fullscreenElement && document.exitFullscreen) {
+          document.exitFullscreen().catch(() => {});
+        }
+      }
+
+      if (pdfFullscreenBtn) {
+        pdfFullscreenBtn.addEventListener('click', () => {
+          const next = !pdfModalBackdrop.classList.contains('is-fullscreen');
+          setPdfFullscreen(next);
+        });
+      }
+
+      document.addEventListener('fullscreenchange', () => {
+        if (!document.fullscreenElement && pdfModalBackdrop && pdfModalBackdrop.classList.contains('is-fullscreen')) {
+          pdfModalBackdrop.classList.remove('is-fullscreen');
+          if (pdfFullscreenBtn) pdfFullscreenBtn.textContent = '⛶ Fullscreen';
+        }
+      });
 
       if (pdfSelect) {
         PDF_LIBRARY.forEach((item) => {
@@ -2043,10 +2083,18 @@
           if (e.key === 'Enter') loadPdfInFrame(pdfSelect.value, pdfPageInput.value);
         });
       }
-      if (pdfCloseBtn) pdfCloseBtn.addEventListener('click', () => pdfModalBackdrop.classList.remove('open'));
+      if (pdfCloseBtn) {
+        pdfCloseBtn.addEventListener('click', () => {
+          setPdfFullscreen(false);
+          pdfModalBackdrop.classList.remove('open');
+        });
+      }
       if (pdfModalBackdrop) {
         pdfModalBackdrop.addEventListener('click', (e) => {
-          if (e.target === pdfModalBackdrop) pdfModalBackdrop.classList.remove('open');
+          if (e.target === pdfModalBackdrop) {
+            setPdfFullscreen(false);
+            pdfModalBackdrop.classList.remove('open');
+          }
         });
       }
 
