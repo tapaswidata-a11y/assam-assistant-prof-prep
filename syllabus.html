@@ -1667,6 +1667,7 @@
           <h2 id="studyModalTitle"></h2>
         </div>
         <div class="study-modal-actions">
+          <button id="studyFullscreenBtn" class="btn" type="button" title="Toggle browser fullscreen">⛶ Fullscreen</button>
           <button id="studyMarkDoneBtn" class="btn" type="button">Mark Studied</button>
           <button id="studyCloseBtn" class="btn" type="button" aria-label="Close study modal">Close ✕</button>
         </div>
@@ -2102,13 +2103,45 @@
         });
       }
 
+      const studyFullscreenBtn = document.getElementById('studyFullscreenBtn');
+      function setStudyFullscreen(on) {
+        if (!studyModalBackdrop) return;
+        if (studyFullscreenBtn) {
+          studyFullscreenBtn.textContent = on ? '✕ Exit Fullscreen' : '⛶ Fullscreen';
+        }
+        if (on && studyModalBackdrop.requestFullscreen && !document.fullscreenElement) {
+          studyModalBackdrop.requestFullscreen().catch(() => {});
+        } else if (!on && document.fullscreenElement === studyModalBackdrop && document.exitFullscreen) {
+          document.exitFullscreen().catch(() => {});
+        }
+      }
+
+      if (studyFullscreenBtn) {
+        studyFullscreenBtn.addEventListener('click', () => {
+          const isFs = document.fullscreenElement === studyModalBackdrop;
+          setStudyFullscreen(!isFs);
+        });
+      }
+
+      document.addEventListener('fullscreenchange', () => {
+        if (studyFullscreenBtn) {
+          studyFullscreenBtn.textContent = document.fullscreenElement === studyModalBackdrop ? '✕ Exit Fullscreen' : '⛶ Fullscreen';
+        }
+      });
+
       const imgLightbox = document.getElementById('imgLightbox');
       if (imgLightbox) {
         imgLightbox.addEventListener('click', () => imgLightbox.classList.remove('open'));
       }
-      studyCloseBtn.addEventListener('click', () => studyModalBackdrop.classList.remove('open'));
+      studyCloseBtn.addEventListener('click', () => {
+        setStudyFullscreen(false);
+        studyModalBackdrop.classList.remove('open');
+      });
       studyModalBackdrop.addEventListener('click', (e) => {
-        if (e.target === studyModalBackdrop) studyModalBackdrop.classList.remove('open');
+        if (e.target === studyModalBackdrop) {
+          setStudyFullscreen(false);
+          studyModalBackdrop.classList.remove('open');
+        }
       });
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
